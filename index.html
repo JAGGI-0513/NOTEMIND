@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoteMind – Study notes built from your university syllabus</title>
+<meta name="description" content="Pick your university and department. NoteMind finds your syllabus and writes exam-focused notes for every topic.">
+<style>
+:root{--bg:#fbfaf7;--surf:#fff;--ink:#16181d;--mute:#5f6673;--line:#e7e4dc;--acc:#4f46e5;--acc2:#7c3aed;--acc-ink:#fff;--soft:#eef0ff;--soft-ink:#3730a3;--ok:#15803d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--surf:#191c22;--ink:#eef0f4;--mute:#a1a8b4;--line:#2a2e37;--acc:#8b86ff;--acc2:#b18cff;--acc-ink:#101018;--soft:#25274a;--soft-ink:#cfcdff;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101216;--surf:#191c22;--ink:#eef0f4;--mute:#a1a8b4;--line:#2a2e37;--acc:#8b86ff;--acc2:#b18cff;--acc-ink:#101018;--soft:#25274a;--soft-ink:#cfcdff;--ok:#4ade80;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo b{color:var(--acc)}
+.links{display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute)}
+@media (max-width:720px){.links a.l{display:none}}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:600 16px/1 inherit;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--acc-ink)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:72px 0 56px;text-align:center}
+.pill{display:inline-block;background:var(--soft);color:var(--soft-ink);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.03em;margin:18px auto 14px;max-width:820px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto 26px;color:var(--mute);font-size:19px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:60px 0}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:0 0 10px;text-align:center}
+.sub{color:var(--mute);text-align:center;max-width:600px;margin:0 auto 34px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:700}
+.demo{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:20px;grid-template-columns:1fr 1.3fr}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;min-height:260px}
+.out h4{margin:0 0 2px;font-size:16px}
+.src{font-size:13px;color:var(--ok);margin:0 0 10px}
+.out h5{margin:12px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.out ul{margin:2px 0;padding-left:18px}
+.hint{color:var(--mute);text-align:center;padding:70px 10px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.faq details{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.band{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--acc-ink);border-radius:24px;padding:48px 22px;text-align:center}
+.band h2{color:inherit}.band p{opacity:.9;margin:0 auto 22px;max-width:520px}
+.form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.form input{padding:13px 16px;border-radius:12px;border:0;min-width:240px;font:inherit;background:#fff;color:#16181d}
+.form .btn{background:#16181d;color:#fff}
+footer{padding:36px 0 48px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="#top">Note<b>Mind</b></a>
+  <div class="links"><a class="l" href="#how">How it works</a><a class="l" href="#features">Features</a><a class="l" href="#try">Try it</a><a class="l" href="#faq">FAQ</a><a class="l" href="app.html">App</a>
+  <button class="btn sm" onclick="document.getElementById('join').scrollIntoView()">Join waitlist</button></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <span class="pill">Built for university students</span>
+  <h1>Study notes for <em>exactly</em> what your syllabus says</h1>
+  <p class="lead">Pick your university and department. NoteMind finds your official syllabus and writes clear, exam-focused notes for every unit and topic.</p>
+  <div class="cta"><a class="btn" href="app.html">Open the app</a><a class="btn ghost" href="#try">See how it works</a><a class="btn ghost" href="#join">Get early access</a></div>
+</div></header>
+
+<section id="how"><div class="w">
+  <h2>From syllabus to notes in four steps</h2>
+  <p class="sub">No more hunting for PDFs or guessing what matters for the exam.</p>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Tell us your course</h3><p>Choose your university, department, programme and admission year.</p></div>
+    <div class="card"><div class="num">2</div><h3>We find your syllabus</h3><p>The AI searches for the official syllabus that applies to your regulation year.</p></div>
+    <div class="card"><div class="num">3</div><h3>Confirm the match</h3><p>See the source link and the subject list, then confirm it is the right one.</p></div>
+    <div class="card"><div class="num">4</div><h3>Get your notes</h3><p>Open any topic for notes that follow your syllabus order and wording.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="w">
+  <h2>Everything you need to study smarter</h2>
+  <p class="sub">Notes are only useful if they match what you will be tested on.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🎯</div><h3>Syllabus-aligned</h3><p>Every note maps to a unit and topic from your own curriculum.</p></div>
+    <div class="card"><div class="ic">🔎</div><h3>Automatic lookup</h3><p>The AI searches the web for your syllabus, so you do not have to paste anything.</p></div>
+    <div class="card"><div class="ic">📝</div><h3>Exam-oriented notes</h3><p>Overview, key points, examples, exam tips and practice questions for each topic.</p></div>
+    <div class="card"><div class="ic">✅</div><h3>Progress tracking</h3><p>Tick off topics and see how much of the syllabus you have covered.</p></div>
+    <div class="card"><div class="ic">🗂️</div><h3>Organised by semester</h3><p>Browse subjects, units and topics in the same order as your course.</p></div>
+    <div class="card"><div class="ic">🔗</div><h3>Source links</h3><p>See which official document the syllabus came from before you trust it.</p></div>
+  </div>
+</div></section>
+
+<section id="try"><div class="w">
+  <h2>Try a sample</h2>
+  <p class="sub">This preview shows what you will see. The real product looks up your actual syllabus.</p>
+  <div class="demo">
+    <div>
+      <label for="uni">University</label>
+      <select id="uni"><option>Pondicherry University</option></select>
+      <label for="dept">Department</label>
+      <select id="dept"><option>Computer Science and Engineering</option></select>
+      <label for="yr">Admission year</label>
+      <select id="yr"><option>2023-24</option><option>2020-21</option></select>
+      <label for="sem">Semester</label>
+      <select id="sem"><option>Semester 3</option><option>Semester 4</option></select>
+      <p style="margin:16px 0 0"><button class="btn" id="go" style="width:100%">Generate sample notes</button></p>
+    </div>
+    <div class="out" id="out"><div class="hint">Your notes will appear here.</div></div>
+  </div>
+  <p class="note" style="text-align:center">Sample content only, for illustration. Real notes are generated from your confirmed syllabus.</p>
+</div></section>
+
+<section class="faq" id="faq"><div class="w" style="max-width:760px">
+  <h2>Questions</h2><p class="sub">Straight answers about how NoteMind works.</p>
+  <details><summary>Where does the syllabus come from?</summary><p>NoteMind searches for the official document, usually a PDF on your university or department website. You always see the source link and confirm it before notes are made.</p></details>
+  <details><summary>What if it picks the wrong syllabus?</summary><p>Universities revise syllabi by regulation year. That is why you choose your admission year and confirm the match. You can also upload your own syllabus PDF.</p></details>
+  <details><summary>Are the notes always correct?</summary><p>No. AI can make mistakes. Treat the notes as a study aid, and check important points against your textbooks and class material.</p></details>
+  <details><summary>Which universities and departments are supported?</summary><p>We are starting with Pondicherry University engineering departments, beginning with Computer Science and Engineering, and will add more based on demand.</p></details>
+  <details><summary>Is it free?</summary><p>Pricing is not decided yet. Join the waitlist and we will share details before launch.</p></details>
+</div></section>
+
+<section id="join"><div class="w"><div class="band">
+  <h2>Be first to try NoteMind</h2>
+  <p>Join the waitlist and get early access when we launch for your university.</p>
+  <div class="form"><input type="email" id="em" placeholder="Your email address" aria-label="Email address"><button class="btn" id="wl">Join waitlist</button></div>
+  <p id="msg" style="margin-top:14px"></p>
+</div></div></section>
+
+<footer><div class="w">© 2026 NoteMind · AI-generated notes are a study aid, not a substitute for your course material.</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function el(t,txt,cls){var e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+  $("go").onclick=function(){
+    var o=$("out");o.innerHTML="";
+    o.appendChild(el("h4","Topic: Stacks and queues"));
+    o.appendChild(el("p","Source: "+$("uni").value+" · "+$("dept").value+" · Regulation "+$("yr").value+" (sample)","src"));
+    o.appendChild(el("h5","Overview"));
+    o.appendChild(el("p","A stack is a linear structure where insertion and removal happen at one end. A queue inserts at the rear and removes from the front."));
+    o.appendChild(el("h5","Key points"));
+    var ul=el("ul");["Stack follows last in, first out (LIFO)","Queue follows first in, first out (FIFO)","Push and pop run in constant time","Common uses: expression evaluation, scheduling"].forEach(function(x){ul.appendChild(el("li",x))});o.appendChild(ul);
+    o.appendChild(el("h5","Exam tip"));
+    o.appendChild(el("p","Be ready to convert an infix expression to postfix using a stack and show each step."));
+    o.appendChild(el("h5","Practice question"));
+    o.appendChild(el("p","Compare a circular queue with a linear queue and explain why it saves space."));
+  };
+  $("wl").onclick=function(){
+    var v=$("em").value.trim(),m=$("msg");
+    if(!/^\S+@\S+\.\S+$/.test(v)){m.textContent="Please enter a valid email address.";return}
+    m.textContent="Thanks! This is a preview form, so your email was not stored.";
+  };
+})();
+</script>
+</body>
+</html>

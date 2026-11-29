@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoteMind – Live syllabus notes for any course and university in India</title>
+<style>
+:root{--bg:#fbfaf7;--surf:#fff;--ink:#16181d;--mute:#5f6673;--line:#e7e4dc;--acc:#4f46e5;--acc2:#7c3aed;--ai:#fff;--soft:#eef0ff;--sink:#3730a3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--surf:#191c22;--ink:#eef0f4;--mute:#a1a8b4;--line:#2a2e37;--acc:#8b86ff;--acc2:#b18cff;--ai:#101018;--soft:#25274a;--sink:#cfcdff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101216;--surf:#191c22;--ink:#eef0f4;--mute:#a1a8b4;--line:#2a2e37;--acc:#8b86ff;--acc2:#b18cff;--ai:#101018;--soft:#25274a;--sink:#cfcdff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--ai)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.s{padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{text-align:center;padding:44px 0 20px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 auto 10px;max-width:760px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);max-width:620px;margin:0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:6px 15px;font-size:14px}
+.chip.on{background:var(--acc);color:var(--ai);border-color:var(--acc)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card small{color:var(--mute);display:block}
+.card strong{display:block;margin:2px 0}
+.tag{font-size:12px;background:var(--soft);color:var(--sink);border-radius:99px;padding:2px 9px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.unit{border-top:1px solid var(--line);padding:12px 0}
+.unit h4{margin:0;font-size:15px}.unit p{margin:2px 0 8px;color:var(--mute);font-size:13px}
+.out{white-space:pre-wrap;font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.warn{font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+h2{margin:30px 0 4px;font-size:24px}
+.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+input,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:70px;resize:vertical;margin-bottom:10px}
+select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.f+label{margin-top:10px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 0 50px}
+</style>
+</head>
+<body>
+<nav><div class="w"><span class="logo">Note<b>Mind</b></span><button class="btn g s" id="theme">Theme</button></div></nav>
+<div class="w">
+<div class="hero">
+  <h1>Live AI notes, <em>2-mark</em> and <em>8-mark</em> answers for every subject</h1>
+  <p class="lead">Choose your university and course. NoteMind builds your subject list and the AI writes complete notes unit by unit, live.</p>
+</div>
+<h2>1. Select your university and course</h2>
+<div class="panel" style="margin-top:8px">
+<div class="f">
+<label>University<select id="usel"></select><input id="uni" placeholder="Type your university" style="display:none"></label>
+<label>Course / programme<select id="csel"></select><input id="crs" placeholder="Type your course" style="display:none"></label>
+<label>Regulation / admission year<select id="reg"></select></label>
+<label>Semester<select id="sn"></select></label>
+</div>
+<label>Optional: paste your official syllabus text for the most accurate result<textarea id="paste" placeholder="Paste the semester’s syllabus from your university PDF here…"></textarea></label>
+<div class="row"><button class="btn" id="find">Find my syllabus</button><span id="stat" class="meta" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+<datalist id="ul"><option value="Pondicherry University"><option value="Anna University"><option value="University of Madras"><option value="Bharathiar University"><option value="Madurai Kamaraj University"><option value="Visvesvaraya Technological University (VTU)"><option value="Bangalore University"><option value="JNTU Hyderabad"><option value="JNTU Kakinada"><option value="Osmania University"><option value="APJ Abdul Kalam Technological University"><option value="University of Kerala"><option value="Mahatma Gandhi University"><option value="University of Mumbai"><option value="Savitribai Phule Pune University"><option value="Gujarat Technological University"><option value="University of Delhi"><option value="Delhi Technological University"><option value="AKTU Lucknow"><option value="Rajasthan Technical University"><option value="Calcutta University"><option value="Jadavpur University"><option value="Anna University (Affiliated Colleges)"><option value="SRM Institute of Science and Technology"><option value="VIT Vellore"><option value="Amrita Vishwa Vidyapeetham"><option value="Manipal Academy of Higher Education"></datalist>
+<datalist id="cl"><option value="B.Tech Computer Science and Engineering"><option value="B.Tech Information Technology"><option value="B.Tech Electronics and Communication Engineering"><option value="B.Tech Electrical and Electronics Engineering"><option value="B.Tech Mechanical Engineering"><option value="B.Tech Civil Engineering"><option value="B.Tech Artificial Intelligence and Data Science"><option value="M.Tech"><option value="BCA"><option value="MCA"><option value="B.Sc Computer Science"><option value="B.Sc Physics"><option value="B.Sc Chemistry"><option value="B.Sc Mathematics"><option value="B.Com"><option value="BBA"><option value="MBA"><option value="B.A English"><option value="B.Pharm"><option value="MBBS"><option value="LLB"></datalist>
+<h2>2. Choose your subject</h2>
+<div class="chips" id="years"></div>
+<div class="chips" id="sems"></div>
+<div class="grid" id="subs"></div>
+<div id="view"></div>
+<p class="warn" id="warn">Source: official Pondicherry University B.Tech CSE 2023-24 curriculum (pondiuni.edu.in). Unit lists are loaded for most Year 1 and Year 2 theory subjects. For other subjects the AI uses the standard topics for that subject, and says so. AI notes can contain mistakes, so check them against your textbooks.</p>
+</div>
+<footer>NoteMind · AI-generated study aid</footer>
+<script>
+(function(){
+var P={
+CSBS101:["Mathematics-I",1,1,["Matrices: rank, eigenvalues and vectors, Cayley-Hamilton, diagonalization, quadratic forms","Ordinary differential equations: exact, Bernoulli, Clairaut, higher-order linear, variation of parameters","Multivariable differentiation: partial derivatives, Jacobian, Taylor series, maxima and minima","Multiple integrals: double and triple integration, change of variables, area and volume","Vector calculus: gradient, divergence, curl, line and surface integrals, Green, Stokes, Gauss"]],
+CSBS102:["Physics",1,1,["Simple harmonic motion: damped and forced oscillators, quality factor","Waves in one dimension: transverse and longitudinal waves, dispersion","Geometric optics: Fermat’s principle, Fresnel equations, lenses and mirrors","Wave optics: interference, diffraction, interferometers, gratings","Lasers: A and B coefficients, population inversion, laser types and applications"]],
+CSES103:["Basic Electronics Engineering",1,1,["Semiconductors and diodes: intrinsic and extrinsic, diode characteristics, zener, LED","Rectifiers: half-wave, full-wave, bridge, ripple factor and efficiency","BJT and FET: CB and CE characteristics, amplifier, oscillators, JFET, MOSFET","Digital circuits: Boolean algebra, gates, flip-flops, adders, counters, registers","Operational amplifiers: ideal op-amp, IC 741, inverting, non-inverting, integrator"]],
+CSHS201:["English",1,2,["Fundamentals of communication skills: process, barriers, formal and informal","Writing skills: grammar, sentence structure, tenses, active and passive","Vocabulary building: word formation, prefixes, suffixes, idioms, phrasal verbs","Speaking skills: phonetics, intonation, presentations, group discussion, interviews","Technical writing: job application, CV, letters, memos, minutes, reports, email"]],
+CSBS202:["Mathematics-II",1,2,["Partial differential equations: formation, Lagrange’s equation, linear PDEs","Laplace transform: properties, unit step and impulse, periodic functions","Inverse Laplace transform: convolution theorem, solving ODEs","Fourier transform: sine and cosine transforms, convolution, Parseval’s identity","Fourier series: Dirichlet conditions, half-range series, harmonic analysis"]],
+CSBS203:["Chemistry",1,2,["Atomic and molecular structure: Schrodinger equation, molecular orbitals, band theory","Spectroscopic techniques: selection rules, fluorescence, NMR, vibrational spectroscopy","Free energy and chemical equilibrium: Nernst equation, Ellingham diagrams","Periodic properties: effective nuclear charge, ionization energy, electronegativity","Stereochemistry: isomers, chirality, conformations, organic reactions, drug synthesis"]],
+CSES204:["Programming for Problem Solving (Python)",1,2,["Introduction: features, data types, variables, built-in functions","Components of Python: strings, lists, tuples, dictionaries, files, control statements","Functions and modules: arguments, return values, packages","Object oriented programming and exception handling: classes, inheritance, file I/O","Applications: PDF and Word files, CSV and JSON, email, images, multimedia"]],
+CSHS205:["Universal Human Values II",1,2,["Introduction to value education: self-exploration, happiness and prosperity","Harmony in the human being: self and body, self-regulation, health","Harmony in the family and society: trust, respect, justice, universal human order","Harmony in nature and existence: four orders of nature, co-existence","Implications of holistic understanding: professional ethics, value-based life"]],
+CSES301:["Microprocessor and Microcontroller",2,3,["Intel 8085: architecture, addressing modes, instruction set, assembly programming, timing","8085 interrupts and DMA: 8259 PIC, 8237 DMA controller, 8253 timer","Memory and I/O interfacing: memory mapping, 8279, 8255, 8251 USART, RS232C","Intel 8086: hardware, pins, bus cycles, addressing modes, instruction set","8051 microcontroller: architecture, SFRs, ports, interrupts, programming"]],
+CSPC302:["Data Structures and Algorithms",2,3,["Introduction: complexity, arrays, searching and sorting algorithms","Stack, queue and linked lists: operations, priority queue, singly, doubly, circular lists","Trees: binary tree, BST, AVL, B tree, B+ tree, trie","Graphs: representations, traversals, spanning tree, shortest path, topological sort","Hash tables: hashing, overflow handling, file organization"]],
+CSES303:["Digital Electronics and Systems",2,3,["Combinational logic: K-map, comparators, decoders, encoders, multiplexers","Synchronous sequential logic: flip-flops, Moore and Mealy models, state minimization, PLA, PAL","Digital design with Verilog HDL: modeling styles, counters, adders","Sensors and actuators: IoT architecture, Arduino interfacing","Design and development: Arduino and Raspberry Pi boards and programming"]],
+CSBS304:["Mathematics-III",2,3,["Basic probability: Bayes’ theorem, random variables, standard distributions","Basic statistics: central tendency, dispersion, skewness, correlation, regression","Applied statistics, large samples: curve fitting, tests of significance","Applied statistics, small samples: t-test, F-test, chi-square test","Design of experiments: one-way and two-way classification, CRD, RBD, Latin square"]],
+CSHS305:["Principles of Management",2,3,["Introduction to management and organizations: roles, evolution, business types","Planning: planning process, objectives, strategic management, decision making","Organising: structure, delegation, HR planning, recruitment, training","Leading: motivation theories, leadership, communication","Controlling: control process, budgetary control, IT in control"]],
+CSPC401:["Discrete Mathematics",2,4,["Sets, relations and functions: equivalence, countable sets, Cantor’s argument","Proof strategies and modular arithmetic: induction, Euclid’s algorithm, Chinese Remainder Theorem","Combinatorics and graphs: permutations, inclusion-exclusion, recurrences, trees, coloring","Logic: propositional and first-order logic, interpretation","Algebra: groups, cosets, rings, fields, homomorphism"]],
+CSPC402:["Computer Organization and Architecture",2,4,["Introduction: functional units, Von Neumann model, data representation","Instruction set architecture (RISC-V): formats, addressing modes, RISC vs CISC","Processor: datapath, control, pipelining, hazards, ILP","Memory hierarchy: SRAM, DRAM, cache design, replacement, interleaving","Storage and I/O: disks, flash, programmed I/O, interrupts, DMA"]],
+CSPC403:["Design and Analysis of Algorithms",2,4,null],
+CSPC404:["Advanced Programming in Java",2,4,null],
+CSHS405:["Organizational Behaviour",2,4,null],
+CSMC406:["Environmental Sciences (non-credit)",2,4,null],
+CSPC501:["Computer Networks",3,5,null],
+CSPC502:["Database Systems",3,5,null],
+CSPC503:["Theory of Computation",3,5,null],
+CSPC504:["Operating System",3,5,null],
+CSMC505:["Constitution of India (non-credit)",3,5,null],
+CSPC601:["Web Technology",3,6,null],
+CSPC602:["Compiler Design",3,6,null],
+CSPC603:["Distributed Computing System",3,6,null],
+CSPC604:["Artificial Intelligence and Machine Learning",3,6,null],
+CSPC701:["Cyber Security",4,7,null],
+CSBS702:["Biology",4,7,null]
+};
+var T=P,CTX={uni:"Pondicherry University",course:"B.Tech Computer Science and Engineering",reg:"2023-24",verified:true};
+var WARN0="";
+var $=function(i){return document.getElementById(i)};
+function E(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+var yr=1,sem=1,cur=null,tab="notes",sample=null,ac=null;
+try{var th=localStorage.getItem("nm_theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}
+$("theme").onclick=function(){var d=document.documentElement,c=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("nm_theme",n)}catch(e){}};
+var API_URL="/api/generate";
+sample=async function(prompt,opts){
+  opts=opts||{};
+  var r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt}),signal:opts.signal});
+  if(!r.ok)throw new Error("Request failed");
+  var d=await r.json();
+  if(opts.onText)opts.onText({text:d.text});
+  return {text:d.text};
+};
+sample.json=async function(prompt){
+  var r=await sample(prompt);
+  return JSON.parse(r.text.replace(/```json|```/g,"").trim());
+};
+function getC(k){try{return localStorage.getItem("nm2_"+k)}catch(e){return null}}
+function setC(k,v){try{localStorage.setItem("nm2_"+k,v)}catch(e){}}
+function drawNav(){
+  var y=$("years");y.innerHTML="";
+  [1,2,3,4].forEach(function(n){var b=E("button","Year "+n,"chip"+(n===yr?" on":""));b.onclick=function(){yr=n;sem=n*2-1;cur=null;drawNav();drawSubs();$("view").innerHTML=""};y.appendChild(b)});
+  var s=$("sems");s.innerHTML="";
+  [yr*2-1,yr*2].forEach(function(n){var b=E("button","Semester "+n,"chip"+(n===sem?" on":""));b.onclick=function(){sem=n;drawNav();drawSubs()};s.appendChild(b)});
+}
+function drawSubs(){
+  var g=$("subs");g.innerHTML="";var any=false;
+  Object.keys(T).forEach(function(c){var t=T[c];if(t[2]!==sem)return;any=true;
+    var b=E("button",null,"card");b.appendChild(E("small",c));b.appendChild(E("strong",t[0]));b.appendChild(E("span",t[3]?(CTX.verified?"Syllabus units loaded":"AI-generated units"):"Standard topics","tag"));
+    b.onclick=function(){openSub(c)};g.appendChild(b)});
+  if(!any)g.appendChild(E("p","Semester "+sem+" has only electives, project work and internship in this regulation, so there are no core theory notes here."));
+}
+function units(c){var t=T[c];return t[3]||["Unit I","Unit II","Unit III","Unit IV","Unit V"].map(function(u){return u+" (standard topics for "+t[0]+")"})}
+function prompt_(c,i,kind){
+  var t=T[c],u=units(c)[i];
+  var base="You are an expert university tutor. Course: "+t[0]+" ("+c+"), "+CTX.course+", "+CTX.uni+(CTX.reg?" (regulation "+CTX.reg+")":"")+". Unit "+(i+1)+" of 5: "+u+". "+(t[3]?"Follow this syllabus unit strictly.":"The exact syllabus text is not available, so cover the standard topics a university syllabus would include for unit "+(i+1)+" of this subject and begin with one line saying so.")+" Write plain text only, no markdown symbols, and use '-' for bullet points. ";
+  if(kind==="notes")return base+"Write complete, well-organised study notes for this unit: definitions, explanations, formulas or algorithms where relevant, simple examples, and a short summary at the end.";
+  if(kind==="two")return base+"Write 10 likely 2-mark exam questions with answers. Format each as 'Q1. question' then 'Ans: ' followed by a precise answer in 2 to 3 lines.";
+  return base+"Write 4 likely 8-mark exam questions with complete answers. Format each as 'Q1. question' then 'Ans:' with an introduction, a detailed explanation in points, an example or diagram description, and a conclusion. About 200 words per answer.";
+}
+var NM={notes:"Notes","two":"2 marks","eight":"8 marks"};
+function openSub(c){
+  cur=c;tab="notes";if(ac)ac.abort();renderSub();$("view").scrollIntoView();
+}
+function renderSub(){
+  var v=$("view");v.innerHTML="";var t=T[cur];
+  var p=E("div",null,"panel");v.appendChild(p);
+  p.appendChild(E("h2",t[0]));p.lastChild.style.margin="0";
+  p.appendChild(E("small","Code "+cur+" · Year "+t[1]+" · Semester "+t[2]));p.lastChild.style.color="var(--mute)";
+  var r=E("div",null,"chips");["notes","two","eight"].forEach(function(k){var b=E("button",NM[k],"chip"+(k===tab?" on":""));b.onclick=function(){tab=k;renderSub()};r.appendChild(b)});p.appendChild(r);
+  var ctl=E("div",null,"row");var all=E("button","Generate all units ("+NM[tab]+")","btn");var stop=E("button","Stop","btn g");stop.disabled=true;ctl.appendChild(all);ctl.appendChild(stop);p.appendChild(ctl);
+  var outs=[],btns=[];
+  units(cur).forEach(function(u,i){
+    var d=E("div",null,"unit");d.appendChild(E("h4","Unit "+(i+1)));d.appendChild(E("p",u));
+    var b=E("button",getC(cur+i+tab)?"Regenerate":"Generate","btn s");var o=E("div",null,"out");var cached=getC(cur+i+tab);
+    if(cached)o.textContent=cached;else o.style.display="none";
+    b.onclick=function(){gen(i,b,o)};d.appendChild(b);d.appendChild(o);p.appendChild(d);outs.push(o);btns.push(b);
+  });
+  all.onclick=async function(){
+    all.disabled=true;stop.disabled=false;ac=new AbortController();var my=ac;
+    stop.onclick=function(){my.abort()};
+    for(var i=0;i<btns.length;i++){if(my.signal.aborted)break;await gen(i,btns[i],outs[i],my)}
+    all.disabled=false;stop.disabled=true;
+  };
+}
+async function gen(i,b,o,ctrl){
+  if(!sample){o.style.display="block";o.textContent="Live AI is not available in this view.";return}
+  var k=cur+i+tab;b.disabled=true;b.textContent="Writing…";o.style.display="block";o.textContent="Thinking…";
+  var c=ctrl||new AbortController();
+  try{
+    var r=await sample(prompt_(cur,i,tab),{onText:function(x){o.textContent=x.text},signal:c.signal,cache:false,modelTier:"default"});
+    o.textContent=r.text;setC(k,r.text);b.textContent="Regenerate";
+  }catch(e){
+    if(c.signal&&c.signal.aborted){b.textContent="Generate"}
+    else{o.textContent=(e&&e.partial?e.partial+"\n\n":"")+"Could not finish this unit. Please try again.";b.textContent="Retry"}
+  }
+  b.disabled=false;
+}
+WARN0=$("warn").textContent;
+var UL=["Pondicherry University","Anna University","University of Madras","Bharathiar University","Bharathidasan University","Madurai Kamaraj University","Alagappa University","Manonmaniam Sundaranar University","Periyar University","Visvesvaraya Technological University (VTU)","Bangalore University","Mysore University","JNTU Hyderabad","JNTU Kakinada","JNTU Anantapur","Osmania University","Andhra University","APJ Abdul Kalam Technological University","University of Kerala","Mahatma Gandhi University","University of Calicut","Cochin University of Science and Technology","University of Mumbai","Savitribai Phule Pune University","Gujarat Technological University","University of Delhi","Delhi Technological University","Guru Gobind Singh Indraprastha University","AKTU Lucknow","Rajasthan Technical University","University of Rajasthan","Calcutta University","Jadavpur University","Anna University (Affiliated Colleges)","SRM Institute of Science and Technology","VIT Vellore","Amrita Vishwa Vidyapeetham","Manipal Academy of Higher Education","SASTRA University","Kalasalingam University","Savitha University","Panjab University","Aligarh Muslim University","Banaras Hindu University","Jawaharlal Nehru University","Hyderabad Central University","RGPV Bhopal","Utkal University","Gauhati University"];
+var CL=["B.Tech Computer Science and Engineering","B.Tech Information Technology","B.Tech Artificial Intelligence and Data Science","B.Tech Artificial Intelligence and Machine Learning","B.Tech Electronics and Communication Engineering","B.Tech Electrical and Electronics Engineering","B.Tech Mechanical Engineering","B.Tech Civil Engineering","B.Tech Chemical Engineering","B.Tech Biotechnology","B.Tech Aerospace Engineering","B.Tech Automobile Engineering","B.Tech Biomedical Engineering","B.Tech Food Technology","B.E Computer Science and Engineering","M.Tech Computer Science","MCA","BCA","B.Sc Computer Science","B.Sc Physics","B.Sc Chemistry","B.Sc Mathematics","B.Sc Biotechnology","B.Sc Nursing","B.Com","B.Com Computer Applications","BBA","MBA","M.Com","B.A English","B.A Economics","B.A History","M.Sc Computer Science","M.Sc Mathematics","B.Pharm","BDS","MBBS","LLB"];
+function fill(id,arr,oth){var s=$(id);arr.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];s.appendChild(o)});if(oth){var o2=document.createElement("option");o2.value="__other";o2.textContent="Other (type your own)";s.appendChild(o2)}}
+fill("usel",UL.map(function(x){return [x,x]}),true);
+fill("csel",CL.map(function(x){return [x,x]}),true);
+var YL=[];for(var y0=2026;y0>=2005;y0--)YL.push([y0+"-"+String(y0+1).slice(2),y0+"-"+String(y0+1).slice(2)+(y0===2026?" (current)":"")]);
+fill("reg",YL,false);
+var SL=[];for(var s0=1;s0<=10;s0++)SL.push([String(s0),"Semester "+s0]);
+fill("sn",SL,false);
+$("usel").value="Pondicherry University";$("csel").value="B.Tech Computer Science and Engineering";$("reg").value="2023-24";$("sn").value="1";
+$("usel").onchange=function(){$("uni").style.display=this.value==="__other"?"block":"none"};
+$("csel").onchange=function(){$("crs").style.display=this.value==="__other"?"block":"none"};
+function pick(s,i){var v=$(s).value;return v==="__other"?$(i).value.trim():v}
+function dyn(on){$("years").style.display=on?"none":"";$("sems").style.display=on?"none":""}
+$("find").onclick=async function(){
+  var uni=pick("usel","uni"),crs=pick("csel","crs"),reg=$("reg").value.trim(),n=Math.min(12,Math.max(1,parseInt($("sn").value,10)||1)),src=$("paste").value.trim(),st=$("stat");
+  if(!uni||!crs){st.textContent="Please enter your university and course.";return}
+  $("view").innerHTML="";cur=null;
+  if(/pondicherry|puducherry/i.test(uni)&&/(computer science|cse)/i.test(crs)&&/b\.?\s?tech|\bbe\b/i.test(crs)&&!/iot|artificial|data|information|cyber/i.test(crs)&&!src){
+    T=P;CTX={uni:"Pondicherry University",course:"B.Tech Computer Science and Engineering",reg:"2023-24",verified:true};
+    dyn(false);n=Math.min(8,n);yr=Math.ceil(n/2);sem=n;drawNav();drawSubs();$("warn").textContent=WARN0;st.textContent="Loaded the syllabus from the official 2023-24 document.";return;
+  }
+  if(!sample){st.textContent="Live AI is not available in this view.";return}
+  st.textContent="Building your subject list…";$("find").disabled=true;
+  var q="List the theory subjects taught in semester "+n+" of "+crs+" at "+uni+(reg?", regulation or admission year "+reg:"")+". "+(src?"Use ONLY this syllabus text as the source:\n"+src.slice(0,12000):"Use your knowledge of this university’s syllabus. If you are not sure of the exact subjects, give the most likely ones for this programme.")+"\nReturn JSON ONLY: {\"subjects\":[{\"code\":string or empty,\"name\":string,\"units\":[exactly 5 strings, each in the form 'Unit title: key topics']}]}. Maximum 8 subjects.";
+  try{
+    var r=await sample.json(q),o={};
+    (r.subjects||[]).forEach(function(s,i){if(s&&s.name&&s.units&&s.units.length)o[String(s.code||"S"+n+(i+1))]=[String(s.name),Math.ceil(n/2),n,s.units.map(String).slice(0,8)]});
+    if(!Object.keys(o).length)throw 0;
+    T=o;CTX={uni:uni,course:crs,reg:reg,verified:!!src};sem=n;yr=Math.ceil(n/2);dyn(true);drawSubs();
+    $("warn").textContent=src?"Subjects and units were built from the syllabus text you pasted. AI notes can contain mistakes, so check them against your textbooks.":"This subject list was generated by AI from general knowledge and may not match your university’s current official syllabus. For accurate results, paste the official syllabus text above and search again. AI notes can contain mistakes.";
+    st.textContent="Done. Pick a subject below.";
+  }catch(e){st.textContent="Could not build the subject list. Try again, or paste your syllabus text."}
+  $("find").disabled=false;
+};
+drawNav();drawSubs();
+})();
+</script>
+</body>
+</html>
